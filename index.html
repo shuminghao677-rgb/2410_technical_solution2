@@ -74,6 +74,35 @@
 
         .user-list { background: #FAFAFA; padding: 15px; border-radius: 18px; border: 1px solid #EEE; }
         .user-item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #EEE; font-family: 'Roboto Mono'; font-size: 0.9rem; }
+        /* --- 在原有的 <style> 标签最后添加以下内容 --- */
+
+/* 响应式适配：针对手机端 */
+@media (max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr; /* 变成单列布局 */
+        padding: 25px; /* 缩小边距 */
+        gap: 30px;
+    }
+
+    .main-wrapper {
+        padding: 20px 15px 100px; /* 调整外边距，防止底部被遮挡 */
+    }
+
+    .display-section {
+        height: 350px; /* 手机端黑框高度稍微调短一点，更方便浏览 */
+        padding: 20px;
+    }
+
+    .brand-title, .protocol-title {
+        font-size: 1.6rem; /* 稍微缩小标题字号，防止折行太乱 */
+    }
+
+    .status-badge-large {
+        font-size: 1.1rem;
+        min-width: unset;
+        width: 100%; /* 标签宽度占满 */
+    }
+}
     </style>
 </head>
 <body>
