@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Oasis Shield - Behavior Monitoring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F9F9F4;
+            --primary-green: #A7C9A7;
+            --accent-yellow: #F3A358;
+            --text-dark: #2C3E50;
+            --alert-red: #EF4444;
+            --terminal-gray: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; color: var(--text-dark);
+        }
+
+        .main-wrapper {
+            flex: 1; display: flex; justify-content: center; align-items: center;
+            width: 100%; padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%; max-width: 1100px; background: #FFFFFF;
+            padding: 45px; border-radius: 32px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.03);
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 45px;
+            border: 1px solid #EEE;
+        }
+
+        .brand-title { font-weight: 700; font-size: 2rem; color: var(--primary-green); margin-bottom: 5px; }
+        .protocol-title { font-weight: 700; font-size: 2rem; color: var(--primary-green); margin-bottom: 15px; text-transform: uppercase; }
+
+        .tech-tag-small {
+            display: inline-block; font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem; background: #F4F7F4; color: var(--primary-green);
+            padding: 6px 12px; border-radius: 8px; margin-bottom: 20px; font-weight: 600;
+        }
+
+        .action-btn {
+            width: 100%; padding: 16px; background: var(--accent-yellow);
+            color: white; border: none; border-radius: 12px;
+            font-family: 'Inter', sans-serif; font-weight: 700;
+            cursor: pointer; text-transform: uppercase; letter-spacing: 0.08em;
+            margin-top: 20px; transition: 0.3s;
+        }
+        .action-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        .display-section {
+            background: var(--terminal-gray); border-radius: 24px; padding: 30px;
+            height: 480px; overflow-y: hidden; display: flex; flex-direction: column;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5); border: 1px solid #333;
+        }
+
+        .terminal-header {
+            color: #555; font-family: 'Roboto Mono'; font-size: 0.7rem;
+            margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;
+            display: flex; justify-content: space-between;
+        }
+
+        .log-entry { font-family: 'Roboto Mono'; font-size: 0.85rem; line-height: 1.6; margin-bottom: 8px; animation: fadeIn 0.3s forwards; }
+        .log-status { color: var(--alert-red); font-weight: 700; }
+        .log-reason { color: var(--accent-yellow); font-weight: 500; display: block; margin-left: 15px; border-left: 2px solid #444; padding-left: 10px; margin-top: 4px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } }
+
+        .user-list { background: #FAFAFA; padding: 15px; border-radius: 18px; border: 1px solid #EEE; }
+        .user-item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #EEE; font-family: 'Roboto Mono'; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="input-section">
+                <div class="brand-title">Oasis Shield</div>
+                <div class="protocol-title">Protocol: Blacklist</div>
+                <div class="tech-tag-small">USER BEHAVIOR MONITORING</div>
+                
+                <div class="user-list" id="blacklistedUsers">
+                    <div style="font-size: 0.7rem; color: #BBB; margin-bottom: 10px;">LOCKED NODES:</div>
+                    <div class="user-item"><span>Pre_Static_01</span><span style="color: var(--alert-red);">BANNED</span></div>
+                </div>
+                <button class="action-btn" onclick="runDemo()">Run Safety Audit</button>
+            </div>
+
+            <div class="display-section">
+                <div class="terminal-header"><span>SENTINEL_CORE_V3.0</span><span>STABLE</span></div>
+                <div id="logOutput">
+                    <div class="log-entry" style="color: #666;">> System ready. Awaiting scan command...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const demoSteps = [
+            { user: "User_Spam_99", type: "ABNORMAL_FREQ", reason: "Reason: High-frequency behavior detected (50+ req/sec)." },
+            { user: "Clone_Node_02", type: "DUPLICATE_IP", reason: "Reason: Shared IP address with previously banned node." },
+            { user: "Toxic_Player", type: "USER_REPORT", reason: "Reason: Behavior report verified by community moderators." }
+        ];
+
+        function runDemo() {
+            const output = document.getElementById('logOutput');
+            output.innerHTML = "";
+            addLog("> INITIALIZING SECURITY AUDIT...", "var(--accent-yellow)");
+
+            let step = 0;
+            const interval = setInterval(() => {
+                if (step >= demoSteps.length) {
+                    clearInterval(interval);
+                    addLog("> AUDIT COMPLETE. ENVIRONMENT IS SECURED.", "var(--primary-green)");
+                    return;
+                }
+
+                const data = demoSteps[step];
+                const time = new Date().toLocaleTimeString('en-GB');
+
+                // 1. 先报扫描到异常
+                addLog(`[${time}] <span class="log-status">ALERT</span>: Detecting risks from ${data.user}...`);
+                
+                // 2. 1秒后执行封禁并报原因
+                setTimeout(() => {
+                    addLog(`> <span style="color:white; background:var(--alert-red); padding: 0 4px;">BANNED</span>: Access restricted for ${data.user}.`, "white");
+                    addLog(`<span class="log-reason">${data.reason}</span>`, "var(--accent-yellow)");
+                    addToBlacklist(data.user);
+                }, 1000);
+
+                step++;
+            }, 3000); // 每3秒演示一个，节奏稳健
+        }
+
+        function addLog(text, color = "#AAA") {
+            const output = document.getElementById('logOutput');
+            const entry = document.createElement('div');
+            entry.className = "log-entry";
+            entry.style.color = color;
+            entry.innerHTML = text;
+            output.appendChild(entry);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function addToBlacklist(username) {
+            const list = document.getElementById('blacklistedUsers');
+            const item = document.createElement('div');
+            item.className = "user-item";
+            item.style.animation = "fadeIn 0.5s ease-out";
+            item.innerHTML = `<span>${username}</span><span style="color: var(--alert-red);">BANNED</span>`;
+            list.prepend(item);
+        }
+    </script>
+</body>
+</html>
